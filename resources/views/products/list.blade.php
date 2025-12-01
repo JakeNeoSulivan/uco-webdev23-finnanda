@@ -123,14 +123,38 @@
             </table>
         </div>
 
-        <!-- Pagination & Info -->
-        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
-            <div class="text-muted">
-                <small>Menampilkan {{ $products->count() }} dari {{ $products->total() }} produk</small>
+        <!-- Pagination Navigation -->
+        <div class="d-flex justify-content-center align-items-center mt-4 pt-3 border-top">
+            <div class="btn-group" role="group">
+                @if ($products->onFirstPage())
+                    <button type="button" class="btn btn-outline-secondary" disabled>
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </button>
+                @else
+                    <a href="{{ $products->previousPageUrl() }}" class="btn btn-outline-primary">
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </a>
+                @endif
+
+                <button type="button" class="btn btn-outline-secondary" disabled>
+                    Halaman {{ $products->currentPage() }} dari {{ $products->lastPage() }}
+                </button>
+
+                @if ($products->hasMorePages())
+                    <a href="{{ $products->nextPageUrl() }}" class="btn btn-outline-primary">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </a>
+                @else
+                    <button type="button" class="btn btn-outline-secondary" disabled>
+                        Next <i class="bi bi-chevron-right"></i>
+                    </button>
+                @endif
             </div>
-            <div>
-                {{ $products->appends(request()->query())->links() }}
-            </div>
+        </div>
+
+        <!-- Info -->
+        <div class="text-center mt-2">
+            <small class="text-muted">Menampilkan {{ $products->count() }} dari {{ $products->total() }} produk</small>
         </div>
         @else
         <div class="alert alert-warning text-center">
