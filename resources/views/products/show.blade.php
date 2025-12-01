@@ -7,7 +7,7 @@
     <div class="col-md-8">
         <div class="card shadow">
             <div class="card-header bg-info text-white">
-                <h3 class="mb-0">👁️ Detail Produk</h3>
+                <h3 class="mb-0"><i class="bi bi-eye"></i> Detail Produk</h3>
             </div>
             <div class="card-body">
                 <table class="table table-borderless">
@@ -35,10 +35,10 @@
                 
                 <div class="d-flex gap-2 mt-4">
                     <a href="{{ route('products.edit', $product->id) }}" class="btn btn-warning">
-                        ✏️ Edit Produk
+                        <i class="bi bi-pencil"></i> Edit Produk
                     </a>
                     <a href="{{ route('products.index') }}" class="btn btn-secondary">
-                        ⬅️ Kembali ke Daftar
+                        <i class="bi bi-arrow-left"></i> Kembali ke Daftar
                     </a>
                 </div>
             </div>

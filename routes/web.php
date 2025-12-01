@@ -3,6 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 
+Route::get('/', function() {
+    $categories = \App\Models\Category::withCount('products')->get();
+    $featuredProducts = \App\Models\Product::with('category')->latest()->take(6)->get();
+    return view('welcome', compact('categories', 'featuredProducts'));
+})->name('home');
+
 Route::controller(ProductController::class)
     ->prefix('products')
     ->name('products.')

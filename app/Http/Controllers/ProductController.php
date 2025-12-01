@@ -7,10 +7,44 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $products = Product::all();
-        return view('products.list', compact('products'));
+        $query = Product::with('category');
+
+        // Pencarian berdasarkan nama atau deskripsi (case insensitive)
+        if ($request->has('search') && $request->search != '') {
+            $search = strtolower($request->search);
+            $query->where(function($q) use ($search) {
+                $q->whereRaw('LOWER(name) LIKE ?', ['%' . $search . '%'])
+                  ->orWhereRaw('LOWER(description) LIKE ?', ['%' . $search . '%']);
+            });
+        }
+
+        // Filter berdasarkan kategori
+        if ($request->has('category') && $request->category != '') {
+            $query->where('category_id', $request->category);
+        }
+
+        // Filter berdasarkan range harga
+        if ($request->has('min_price') && $request->min_price != '') {
+            $query->where('price', '>=', $request->min_price);
+        }
+        if ($request->has('max_price') && $request->max_price != '') {
+            $query->where('price', '<=', $request->max_price);
+        }
+
+        // Sorting
+        $sortBy = $request->get('sort_by', 'id');
+        $sortOrder = $request->get('sort_order', 'asc');
+
+        if (in_array($sortBy, ['name', 'price', 'id'])) {
+            $query->orderBy($sortBy, $sortOrder);
+        }
+
+        $products = $query->paginate(12);
+        $categories = \App\Models\Category::all();
+
+        return view('products.list', compact('products', 'categories'));
     }
 
     public function create()

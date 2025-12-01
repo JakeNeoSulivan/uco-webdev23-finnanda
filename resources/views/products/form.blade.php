@@ -8,7 +8,11 @@
         <div class="card shadow">
             <div class="card-header bg-primary text-white">
                 <h3 class="mb-0">
-                    {{ isset($product) ? '✏️ Edit Produk' : '➕ Tambah Produk Baru' }}
+                    @if(isset($product))
+                        <i class="bi bi-pencil-square"></i> Edit Produk
+                    @else
+                        <i class="bi bi-plus-circle"></i> Tambah Produk Baru
+                    @endif
                 </h3>
             </div>
             <div class="card-body">
@@ -42,10 +46,10 @@
                     
                     <div class="d-flex gap-2 mt-4">
                         <button type="submit" class="btn btn-success btn-lg">
-                            💾 {{ isset($product) ? 'Update Produk' : 'Simpan Produk' }}
+                            <i class="bi bi-save"></i> {{ isset($product) ? 'Update Produk' : 'Simpan Produk' }}
                         </button>
                         <a href="{{ route('products.index') }}" class="btn btn-secondary btn-lg">
-                            ❌ Batal
+                            <i class="bi bi-x-circle"></i> Batal
                         </a>
                     </div>
                 </form>
