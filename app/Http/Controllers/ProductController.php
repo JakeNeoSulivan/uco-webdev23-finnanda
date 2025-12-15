@@ -57,7 +57,9 @@ class ProductController extends Controller
         $request->validate([
             'name' => 'required|min:3',
             'description' => 'required|min:10',
-            'price' => 'required|numeric|min:0'
+            'price' => 'required|numeric|min:0',
+            'stock' => 'nullable|integer|min:0',
+            'category_id' => 'nullable|exists:categories,id'
         ]);
 
         Product::create($request->all());
@@ -83,7 +85,9 @@ class ProductController extends Controller
         $request->validate([
             'name' => 'required|min:3',
             'description' => 'required|min:10',
-            'price' => 'required|numeric|min:0'
+            'price' => 'required|numeric|min:0',
+            'stock' => 'nullable|integer|min:0',
+            'category_id' => 'nullable|exists:categories,id'
         ]);
 
         $product = Product::findOrFail($id);

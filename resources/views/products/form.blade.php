@@ -36,14 +36,38 @@
                         :required="true"
                     />
                     
-                    <x-form-input 
-                        label="Harga (Rp)" 
-                        name="price" 
+                    <x-form-input
+                        label="Harga (Rp)"
+                        name="price"
                         type="number"
                         :value="$product->price ?? ''"
                         :required="true"
                     />
-                    
+
+                    <x-form-input
+                        label="Stock"
+                        name="stock"
+                        type="number"
+                        :value="$product->stock ?? 0"
+                        :required="false"
+                    />
+
+                    <div class="mb-3">
+                        <label class="form-label">Kategori</label>
+                        <select name="category_id" class="form-select @error('category_id') is-invalid @enderror">
+                            <option value="">Pilih Kategori</option>
+                            @foreach(\App\Models\Category::all() as $category)
+                                <option value="{{ $category->id }}"
+                                    {{ (isset($product) && $product->category_id == $category->id) ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('category_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     <div class="d-flex gap-2 mt-4">
                         <button type="submit" class="btn btn-success btn-lg">
                             <i class="bi bi-save"></i> {{ isset($product) ? 'Update Produk' : 'Simpan Produk' }}

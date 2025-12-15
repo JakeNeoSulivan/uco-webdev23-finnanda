@@ -138,9 +138,11 @@
                 <a href="{{ route('products.index') }}" class="btn btn-light btn-hero me-3">
                     <i class="bi bi-cart3"></i> Lihat Semua Produk
                 </a>
-                <a href="{{ route('products.create') }}" class="btn btn-outline-light btn-hero">
-                    <i class="bi bi-plus-circle"></i> Tambah Produk
+                @guest
+                <a href="{{ route('login') }}" class="btn btn-outline-light btn-hero">
+                    <i class="bi bi-box-arrow-in-right"></i> Login Pelanggan
                 </a>
+                @endguest
             </div>
         </div>
     </div>

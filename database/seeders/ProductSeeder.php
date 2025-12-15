@@ -15,8 +15,8 @@ class ProductSeeder extends Seeder
     {
         $products = [
             // Elektronik (category_id: 1)
-            ['name' => 'Samsung Galaxy S23', 'description' => 'Smartphone flagship dengan layar AMOLED 6.1 inch dan kamera 50MP', 'price' => 12999000, 'category_id' => 1],
-            ['name' => 'iPhone 14 Pro', 'description' => 'iPhone terbaru dengan chip A16 Bionic dan Dynamic Island', 'price' => 17999000, 'category_id' => 1],
+            ['name' => 'Samsung Galaxy S23', 'description' => 'Smartphone flagship dengan layar AMOLED 6.1 inch dan kamera 50MP', 'price' => 12999000, 'stock' => 15, 'category_id' => 1],
+            ['name' => 'iPhone 14 Pro', 'description' => 'iPhone terbaru dengan chip A16 Bionic dan Dynamic Island', 'price' => 17999000, 'stock' => 10, 'category_id' => 1],
             ['name' => 'MacBook Air M2', 'description' => 'Laptop tipis dan ringan dengan chip M2 yang powerful', 'price' => 18999000, 'category_id' => 1],
             ['name' => 'Asus ROG Zephyrus', 'description' => 'Laptop gaming dengan RTX 4070 dan layar 165Hz', 'price' => 25999000, 'category_id' => 1],
             ['name' => 'Sony WH-1000XM5', 'description' => 'Headphone noise cancelling terbaik dengan audio berkualitas tinggi', 'price' => 5499000, 'category_id' => 1],
@@ -52,6 +52,9 @@ class ProductSeeder extends Seeder
         ];
 
         foreach ($products as $product) {
+            if (!isset($product['stock'])) {
+                $product['stock'] = rand(5, 50);
+            }
             Product::create($product);
         }
     }
